@@ -1,7 +1,7 @@
 services:
   web:
     image: php:8.2-apache
-    container_name: php-apache-training
+    container_name: php-apache-post
     build:
       context: .
       dockerfile: Dockerfile
@@ -21,7 +21,7 @@ services:
 
   db:
     image: mysql:8.0
-    container_name: mysql-db-training
+    container_name: mysql-db-post
     restart: always
     environment:
       MYSQL_ROOT_PASSWORD: root
@@ -36,7 +36,7 @@ services:
 
   phpmyadmin:
     image: phpmyadmin/phpmyadmin
-    container_name: phpmyadmin-frederic_loquet
+    container_name: phpmyadmin-post
     depends_on:
       - db
     ports:

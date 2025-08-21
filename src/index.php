@@ -1,3 +1,3 @@
-<?php 
-    echo 'Hello the World';
-?>
+<?php
+
+header('Location: formulaire.php');
