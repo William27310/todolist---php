@@ -37,7 +37,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $errors['genre'] = 'Veuillez choisir un genre !';
     }
 
-    if (empty($_POST['pays'])) {
+    if (!isset($_POST['pays'])) {
         $errors['pays'] = 'Veuillez choisir votre pays !';
     }
 
@@ -122,8 +122,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <div class="row justify-content-around mt-4">
             <div class="col-10">
                 <label for="basic-url" class="fw-bold">Pays :</label><div class="mb-3"><span class="text-danger fw-bold"><?= $errors["pays"] ?? '' ?></span></div>
-                <select class="form-select" aria-label="Default select example">
-                    <option selected>Pays</option>
+                <select name="pays" class="form-select" aria-label="Default select example">
+                    <option selected disabled>Veuillez sélectionner un pays</option>
                     <option value="1">france</option>
                     <option value="2">espagne</option>
                     <option value="3">portugal</option>
