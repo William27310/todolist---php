@@ -1,44 +1,25 @@
 <?php
 
-class Task
-{
+require_once 'classes/Tasks.php';
+session_start();
 
-    private string $title;
-    private bool $isDone;
+if (isset($_GET['action']) && $_GET['action'] == 'add') {
 
-    public function getTitle()
-    {
-        return $this->title;
-    }
+    $tache = new Task($_POST['title']);
 
-    public function setTitle($title)
-    {
-        $this->title = $title;
-    }
+    $_SESSION['touteslestaches'][] = $tache;
 
-    public function getisDone()
-    {
-        return $this->isDone;
-    }
+    header('location: todo.php');
+}
 
-    public function setisDone($isDone)
-    {
-        $this->isDone = $isDone;
-    }
+if (isset($_GET['action']) && $_GET['action'] == 'delete') {
+    $index = $_GET['index'];
+    unset($_SESSION['touteslestaches'][$index]);
+    header('location: todo.php');
+}
 
-    public function __construct($title){
-        $this->setTitle($title);
-        $this->setisDone(false);
-    }
-
-    public function toggle(){
-        if ($isDone = false) {
-            $isDone = true;
-        }
-    }
-
-    public function __toString()
-    {
-        $this->setTitle($title);
-    }
+if (isset($_GET['action']) && $_GET['action'] == 'toggle') {
+    $index = $_GET['index'];
+    $_SESSION['touteslestaches'][$index]->toggle();
+    header('location: todo.php');
 }
